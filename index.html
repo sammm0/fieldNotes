@@ -73,6 +73,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 <table id="medTable"></table>
 
 <h3>2. Driving through Sardine Canyon</h3>
+<p>Sardine Canyon is the stretch of US-89/91 that connects Cache Valley, home to Logan and Utah State University, with Brigham City and the rest of the Wasatch Front to the south. The highway leaves the valley at Wellsville, climbs over Sardine Summit at roughly 5,900 feet, passes the small town of Mantua, and descends into Brigham City. For most of the route, the road is surrounded by steep mountainsides, with very few homes or businesses along the way. It is also one of the main routes in and out of Cache Valley, which made it a practical test of whether the connection holds up on a road thousands of people drive every day.</p>
 <p>On November 1 I drove from Wellsville to Brigham City with the app testing about every 27 seconds. Through Wellsville the connection jumped between fast 5G and almost nothing. Near Mantua the phone dropped to LTE and hit a low of 1.2 Mbps with 139 ms latency. Coming into Brigham City it was back over 700 Mbps on 5G within a few minutes.</p>
 <p>What surprised me was that I didn't really notice any of this while driving. Music kept playing and navigation never cut out. If I had only run one test on that road, I could have made the connection look great or terrible depending on where I stopped.</p>
 <figure>
@@ -80,24 +81,24 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
   <div class="chart" id="drive"></div>
   <figcaption>Download speed (log scale) over the 24-minute drive. Yellow bands are where the phone was on LTE.</figcaption>
 </figure>
+<p>The pattern lines up with the geography. Cell signals travel best with a clear line of sight to a tower, and canyon walls block that line of sight far more than open valley floor does. Carriers also place fewer towers where few people live, so the phone has fewer options and spends more time connected to distant ones. The faster, higher-frequency 5G bands are the most affected, since they carry more data but cover shorter distances and are more easily blocked by terrain. When 5G becomes unreliable, the phone falls back to LTE, which is what happened for most of the stretch between Wellsville and Mantua. At highway speed, the phone is also handing off from one tower to the next, and each handoff can briefly drag a result down. Because I did not record signal strength (see <a href="#how">limitation 2</a>), these are likely explanations rather than confirmed causes.</p>
 
 <h3>3. The test server changed the results</h3>
-<p>In Boise on November 12, I ran four tests in the same spot within a few minutes. Latency ranged from 67 to 100 ms, and the main thing that changed was which server I chose. My intention was to create a mini-sample of tests with various server locations. Testing at scale would include a repeat in both frequency (number of tests) at each variable (test servers), along with a broader scope of variables.</p>
+<p>In Boise on November 11, I ran four tests in the same spot within a few minutes. Latency ranged from 67 to 100 ms, and the main thing that changed was which server I chose. My intention was to create a mini-sample of tests with various server locations. A more rigorous version would repeat several tests on each server and expand to other variables, such as time of day and signal strength.</p>
 <figure><div class="chart short" id="servers"></div>
 <figcaption>Latency for four back-to-back tests in the same location, labeled by test server.</figcaption></figure>
-<p>Location mattered just as much. At the same spot in Tooele on November 26, Wi-Fi got 1,060 Mbps down, 749 up, and 8 ms latency. Cellular got 147 down, 2.7 up, and 66 ms.</p>
+<p>Location mattered just as much. In the same spot in Tooele, within a few hours of each other, Wi-Fi got 1,060 Mbps down, 749 up, and 8 ms latency. Cellular got 147 down, 2.7 up, and 66 ms.</p>
 
 <h2 id="how">How I tested, and what I'd do better</h2>
-<p>All 190 tests used the CoverageMap app. Two tests failed (0 Mbps, 9,999 ms) and are left out of the numbers above. The first 23 tests were on my old iPhone 16 Pro; the rest were on the 18 Pro (the app labels 32 of them with the hardware ID "iPhone19,2" before it updated to include the newer devices). I removed IP addresses and GPS coordinates from the data here, so only city names are left.</p>
+<p>All 190 tests used the CoverageMap app. Two tests failed (0 Mbps, 9,999 ms) and are left out of the numbers above. The first 23 tests were on my old iPhone 16 Pro; the rest were on the 18 Pro (the app labeled 32 of them with the hardware ID "iPhone19,2" until it was updated to recognize the new model). I removed IP addresses and GPS coordinates from the data here, so only city names are left.</p>
 <p>Looking back, there's a lot I'd change:</p>
 <ol class="limits">
-  <li><b>Test server methodology was not built out.</b> Some tests were conducted with intentional server selections, while sume relied on the app's built-in algorithm..</li>
+  <li><b>Test server methodology was not built out.</b> Some tests were conducted with intentional server selections, while some relied on the app's built-in algorithm. Next time, I'd use one fixed server for baseline tests and vary servers only in a separate, planned comparison.</li>
   <li><b>I didn't record signal strength.</b> Without it, I can't say whether a slow test was weak signal or something else.</li>
   <li><b>One phone, one carrier.</b> I can't separate the phone from the network. A second phone or carrier on the same route would fix that.</li>
   <li><b>Repeat locations were not coordinated.</b> Some places have dozens of tests and others have one. A few fixed spots and one fixed driving route, tested on a schedule, would be fairer.</li>
-  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either. Most tests were conducted while connected to a power source.</li>
+  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either, partly because most tests were run while the phone was charging.</li>
 </ol>
-
 <h2 id="data">All the data</h2>
 <p>Click a column header to sort.</p>
 <div class="filters" id="filters"></div>
@@ -329,7 +330,7 @@ document.getElementById("tiles").innerHTML=[
  `Wi-Fi had much lower latency than 5G (median ${fmt(median(wifi.map(r=>r.lat)))} ms vs ${fmt(median(g5.map(r=>r.lat)))} ms).`,
  `My fastest 5G test was ${fmt(peak.dl)} Mbps, driving in ${peak.city} on ${day(peak.t)}.`
 ].map(t=>`<li>${t}</li>`).join("");
-document.getElementById("f1text").innerHTML=`Out of ${g5.length} 5G tests, ${slowUp} (about ${Math.round(slowUp/g5.length*100)}%) had uploads under 5 Mbps, even when downloads were in the hundreds. Upload speeds at that rate are slow enough to notice when sending a video or backing up photos. The worst upload spleed was from and indoor test on USU's Logan campus: 235 Mbps down, but only 0.36 Mbps up. Since every cellular test was on AT&amp;T, initial findings indicate a strong corelation to the local network rather than to the test device.`;
+document.getElementById("f1text").innerHTML=`Out of ${g5.length} 5G tests, ${slowUp} (about ${Math.round(slowUp/g5.length*100)}%) had uploads under 5 Mbps, even when downloads were in the hundreds. Upload speeds at that rate are slow enough to notice when sending a video or backing up photos. The worst upload speed was from an indoor test on USU's Logan campus: 235 Mbps down, but only 0.36 Mbps up. Since every cellular test was on AT&amp;T, these results likely reflect the local network more than the device itself, though this setup can't fully separate the two.`;
 document.getElementById("medTable").innerHTML=`<tr><th>Connection</th><th class="n">Tests</th><th class="n">Median down</th><th class="n">Median up</th><th class="n">Median latency</th><th class="n">Uploads &lt; 5 Mbps</th></tr>`+
  [["WiFi",wifi],["5G",g5],["LTE",lte]].map(([k,a])=>`<tr><td><span class="dot" style="background:${TECH[k].c}"></span>${TECH[k].label}</td><td class="n">${a.length}</td><td class="n">${fmt(median(a.map(r=>r.dl)))}</td><td class="n">${fmt(median(a.map(r=>r.ul)),1)}</td><td class="n">${fmt(median(a.map(r=>r.lat)))} ms</td><td class="n">${a.filter(r=>r.ul<5).length}</td></tr>`).join("");
 
