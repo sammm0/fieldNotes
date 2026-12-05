@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Test Notes | Sam Shaw</title>
+<meta name="description" content="190 cellular and Wi-Fi speed tests from my phone across Utah, Idaho, and Nevada.">
+<style>
+:root{--ink:#222;--soft:#666;--rule:#ddd;--wifi:#1f77b4;--g5:#e4572e;--lte:#a3780f;--hi:#fdf3d0;--link:#1a5fb4;--card:#fff;--faint:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:36px 20px 90px}
+nav{font-family:Helvetica,Arial,sans-serif;font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:34px}
+nav a{color:var(--link);text-decoration:none;margin-right:16px}
+nav a:hover{text-decoration:underline}
+a{color:var(--link)}
+h1{font-family:Helvetica,Arial,sans-serif;font-size:30px;margin:0 0 4px;line-height:1.2}
+.meta{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:var(--soft);margin:0 0 26px}
+h2{font-family:Helvetica,Arial,sans-serif;font-size:21px;margin:44px 0 10px;line-height:1.3}
+h3{font-family:Helvetica,Arial,sans-serif;font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+ul.summary{margin:0 0 14px;padding-left:22px}
+ul.summary li{margin-bottom:4px}
+.note{font-size:15px;color:var(--soft);border-left:3px solid var(--rule);padding:2px 0 2px 12px;margin:14px 0}
+figure{margin:18px 0 22px}
+.chart{position:relative;width:100%;height:clamp(200px,30vh,280px);overflow:hidden}
+.chart.short{height:clamp(150px,22vh,200px)}
+figcaption{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--soft);margin-top:4px}
+.legend{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--soft);margin-bottom:4px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 12px}
+.legend i:first-child{margin-left:0}
+svg text{font-family:Helvetica,Arial,sans-serif;font-size:11px;fill:#777}
+.tip{position:absolute;pointer-events:none;background:#222;color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:12px;padding:5px 8px;border-radius:3px;opacity:0;white-space:nowrap;z-index:3}
+table{width:100%;border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee}
+th{font-weight:600;color:#444;border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+ol.limits{padding-left:22px}
+ol.limits li{margin-bottom:10px}
+.filters{font-family:Helvetica,Arial,sans-serif;font-size:14px;margin:8px 0 10px}
+.filters button{font:inherit;background:none;border:1px solid #bbb;border-radius:3px;padding:3px 10px;margin-right:6px;cursor:pointer;color:var(--ink)}
+.filters button.on{background:#eee;border-color:#888;font-weight:600}
+.tablewrap{max-height:440px;overflow:auto;border:1px solid var(--rule)}
+.tablewrap th{position:sticky;top:0;background:#fafafa;cursor:pointer}
+footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--soft)}
+@media print{.filters,.tip,nav{display:none}.tablewrap{max-height:none;overflow:visible}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#why">Why</a><a href="#found">What I found</a><a href="#how">How I tested</a><a href="#data">Data</a></nav>
+
+<h1>Speed test notes</h1>
+<p class="meta">Sam Shaw · Logan, Utah · Last updated December 4, 2026</p>
+
+<h2 id="why">Why I did this</h2>
+<p>This fall I upgraded from an iPhone 16 Pro to an iPhone 18 Pro, partly to see whether the new phone (and Apple's C2 modem) actually made a difference I'd notice. I don't upgrade every year, so I wanted to know what I was getting for the money.</p>
+<p>From mid-September to the end of November I ran speed tests with the CoverageMap app wherever I happened to be: at home, on campus, driving around Cache Valley, and on trips to Boise, Las Vegas, and Tooele. I tagged each test as indoor, outdoor, or driving. This page is my write-up of what I found.</p>
+<p class="note">This is a personal project, not a lab test. I didn't compare phones side by side, and every cellular test was on AT&amp;T, so these results describe what I got on that network rather than what the phone or modem can do in general. More on that in <a href="#how">How I tested</a>.</p>
+
+<h2 id="found">What I found</h2>
+<ul class="summary" id="tiles"></ul>
+
+<h3>1. Uploads on 5G were much slower than downloads</h3>
+<p id="f1text"></p>
+<figure>
+  <div class="legend"><i style="background:var(--wifi)"></i>Wi-Fi<i style="background:var(--g5)"></i>5G<i style="background:var(--lte)"></i>LTE</div>
+  <div class="chart" id="stripDL"></div>
+  <div class="chart" id="stripUL"></div>
+  <figcaption>Each dot is one test (log scale). The black line is the median. Hover over a dot for details.</figcaption>
+</figure>
+<table id="medTable"></table>
+
+<h3>2. Driving through Sardine Canyon</h3>
+<p>On November 1 I drove from Wellsville to Brigham City with the app testing about every 27 seconds. Through Wellsville the connection jumped between fast 5G and almost nothing. Near Mantua the phone dropped to LTE and hit a low of 1.2 Mbps with 139 ms latency. Coming into Brigham City it was back over 700 Mbps on 5G within a few minutes.</p>
+<p>What surprised me was that I didn't really notice any of this while driving. Music kept playing and navigation never cut out. If I had only run one test on that road, I could have made the connection look great or terrible depending on where I stopped.</p>
+<figure>
+  <div class="legend"><i style="background:var(--g5)"></i>5G<i style="background:var(--lte)"></i>LTE</div>
+  <div class="chart" id="drive"></div>
+  <figcaption>Download speed (log scale) over the 24-minute drive. Yellow bands are where the phone was on LTE.</figcaption>
+</figure>
+
+<h3>3. The test server changed the results</h3>
+<p>In Boise on November 12, I ran four tests in the same spot within a few minutes. Latency ranged from 67 to 100 ms, and the main thing that changed was which server the app picked. I didn't expect that much of a difference, and it's the main reason I'd lock the server next time.</p>
+<figure><div class="chart short" id="servers"></div>
+<figcaption>Latency for four back-to-back tests in the same location, labeled by test server.</figcaption></figure>
+<p>Location mattered just as much. At the same spot in Tooele on November 26, Wi-Fi got 1,060 Mbps down, 749 up, and 8 ms latency. Cellular got 147 down, 2.7 up, and 66 ms.</p>
+
+<h2 id="how">How I tested, and what I'd do better</h2>
+<p>All 190 tests used the CoverageMap app. Two tests failed (0 Mbps, 9,999 ms) and are left out of the numbers above. The first 23 tests were on my old iPhone 16 Pro; the rest were on the 18 Pro (the app labels 32 of them with the hardware ID "iPhone19,2"). I removed IP addresses and GPS coordinates from the data here, so only city names are left.</p>
+<p>Looking back, there's a lot I'd change:</p>
+<ol class="limits">
+  <li><b>I didn't lock the test server.</b> Next time I'd pick one server and use it for every test.</li>
+  <li><b>I didn't record signal strength.</b> Without it, I can't say whether a slow test was weak signal or something else.</li>
+  <li><b>One phone, one carrier.</b> I can't separate the phone from the network. A second phone or carrier on the same route would fix that.</li>
+  <li><b>I didn't repeat locations on purpose.</b> Some places have dozens of tests and others have one. A few fixed spots and one fixed driving route, tested on a schedule, would be fairer.</li>
+  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either.</li>
+</ol>
+
+<h2 id="data">All the data</h2>
+<p>Click a column header to sort.</p>
+<div class="filters" id="filters"></div>
+<div class="tablewrap"><table id="raw"></table></div>
+<p class="meta" id="rawcount" style="margin-top:6px"></p>
+
+<footer>Sam Shaw · Data exported from the CoverageMap app on December 1, 2026. Speeds in Mbps, latency in milliseconds.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const ROWS = [
+["2026-11-29T01:06","Smithfield","Utah","WiFi",1066.173,67.324,43.42,"18P","Salt Lake City","indoor"],
+["2026-11-28T21:05","North Salt Lake","Utah","5G",97.971,39.791,54.17,"18P","Salt Lake City","driving"],
+["2026-11-28T21:04","North Salt Lake","Utah","5G",173.664,21.372,49.92,"18P","Salt Lake City","driving"],
+["2026-11-28T21:04","North Salt Lake","Utah","5G",478.776,29.947,61.79,"18P","Salt Lake City","driving"],
+["2026-11-28T21:03","Salt Lake City","Utah","5G",370.77,17.68,48.93,"18P","Salt Lake City","driving"],
+["2026-11-28T21:02","Salt Lake City","Utah","5G",442.804,23.243,44.61,"18P","Salt Lake City","driving"],
+["2026-11-28T21:02","Salt Lake City","Utah","5G",853.326,57.145,41.89,"18P","Salt Lake City","driving"],
+["2026-11-28T21:01","Salt Lake City","Utah","5G",589.658,25.97,39.7,"18P","Salt Lake City","driving"],
+["2026-11-28T21:01","Salt Lake City","Utah","5G",335.126,17.261,53.14,"18P","Salt Lake City","driving"],
+["2026-11-28T21:00","Salt Lake City","Utah","5G",349.946,21.384,51.47,"18P","Salt Lake City","driving"],
+["2026-11-28T21:00","Salt Lake City","Utah","5G",262.915,8.203,39.8,"18P","Salt Lake City","driving"],
+["2026-11-28T20:59","Salt Lake City","Utah","5G",44.497,21.077,57.42,"18P","Salt Lake City","driving"],
+["2026-11-28T20:58","Salt Lake City","Utah","5G",143.523,29.511,57.74,"18P","Salt Lake City","driving"],
+["2026-11-28T20:58","Salt Lake City","Utah","5G",124.815,11.489,55.09,"18P","Salt Lake City","driving"],
+["2026-11-28T20:57","Salt Lake City","Utah","5G",612.668,40.014,49.57,"18P","Salt Lake City","driving"],
+["2026-11-28T20:57","Salt Lake City","Utah","5G",248.229,55.593,48.43,"18P","Salt Lake City","driving"],
+["2026-11-28T20:56","West Valley City","Utah","5G",126.943,17.162,53.65,"18P","Salt Lake City","driving"],
+["2026-11-28T20:56","Magna","Utah","5G",199.088,14.542,49.82,"18P","Salt Lake City","driving"],
+["2026-11-28T20:55","Magna","Utah","5G",288.972,47.619,53.39,"18P","Salt Lake City","driving"],
+["2026-11-28T20:54","Magna","Utah","5G",269.84,78.788,49.69,"18P","Salt Lake City","driving"],
+["2026-11-28T20:54","Magna","Utah","5G",296.367,101.068,48.26,"18P","Salt Lake City","driving"],
+["2026-11-28T20:53","Magna","Utah","5G",159.863,72.454,48.11,"18P","Salt Lake City","driving"],
+["2026-11-28T20:53","Magna","Utah","5G",299.032,49.697,49.23,"18P","Salt Lake City","driving"],
+["2026-11-28T20:52","Magna","Utah","5G",334.71,56.782,68.58,"18P","Salt Lake City","driving"],
+["2026-11-28T04:49","Tooele","Utah","WiFi",410.169,305.345,10.3,"18P","Salt Lake City","indoor"],
+["2026-11-26T07:25","Tooele","Utah","WiFi",1060.256,749.103,8.02,"18P","Salt Lake City","indoor"],
+["2026-11-26T01:26","Tooele","Utah","5G",147.194,2.688,66.19,"18P","Salt Lake City","indoor"],
+["2026-11-25T22:09","Farmington","Utah","5G",526.391,20.224,50.66,"18P","Salt Lake City","driving"],
+["2026-11-25T22:08","Farmington","Utah","5G",592.872,30.332,54.83,"18P","Salt Lake City","driving"],
+["2026-11-25T19:16","Brigham City","Utah","5G",445.97,6.76,78.62,"18P","Salt Lake City","driving"],
+["2026-11-24T03:41","Logan","Utah","WiFi",583.56,484.023,8.61,"18P","Salt Lake City","indoor"],
+["2026-11-24T01:20","Logan","Utah","5G",955.92,122.406,80.49,"18P","Salt Lake City","driving"],
+["2026-11-21T22:31","Logan","Utah","5G",1016.469,87.768,76.42,"18P","Salt Lake City","driving"],
+["2026-11-21T22:16","Logan","Utah","5G",977.314,77.657,74,"18P","Salt Lake City","driving"],
+["2026-11-18T06:50","Logan","Utah","WiFi",605.785,484.944,20.06,"18P","Salt Lake City","indoor"],
+["2026-11-18T06:49","Logan","Utah","WiFi",550.32,507.23,18.37,"18P","Salt Lake City","indoor"],
+["2026-11-18T06:47","Logan","Utah","5G",392.092,2.953,71.44,"18P","Salt Lake City","indoor"],
+["2026-11-18T06:45","Logan","Utah","5G",438.968,3.166,81.52,"18P","Salt Lake City","indoor"],
+["2026-11-17T02:15","Logan","Utah","WiFi",290.139,344.425,19.3,"18P","Salt Lake City","indoor"],
+["2026-11-16T22:44","Logan","Utah","WiFi",243.312,223.312,21.63,"18P","Salt Lake City","indoor"],
+["2026-11-14T00:10","Logan","Utah","5G",831.272,50.235,80.21,"18P","Salt Lake City","driving"],
+["2026-11-13T22:50","Logan","Utah","5G",350.442,1.815,81.1,"18P","Salt Lake City","indoor"],
+["2026-11-13T22:49","Logan","Utah","5G",234.66,0.36,82.69,"18P","Salt Lake City","indoor"],
+["2026-11-13T04:37","Logan","Utah","5G",333.662,23.941,87.77,"18P","Salt Lake City","driving"],
+["2026-11-12T04:54","Meridian","Idaho","5G",339.183,5.59,69.08,"18P","Seattle","driving"],
+["2026-11-12T04:54","Meridian","Idaho","5G",335.443,6.86,77.63,"18P","Seattle","driving"],
+["2026-11-12T04:53","Meridian","Idaho","5G",633.321,14.49,68.95,"18P","Seattle","driving"],
+["2026-11-12T04:53","Meridian","Idaho","5G",605.155,29.64,67.72,"18P","Seattle","driving"],
+["2026-11-12T04:52","Meridian","Idaho","5G",369.187,13.273,55.84,"18P","Seattle","driving"],
+["2026-11-12T04:52","Boise","Idaho","5G",420.907,25.365,68.84,"18P","Seattle","driving"],
+["2026-11-12T04:52","Boise","Idaho","5G",343.521,33.136,59.6,"18P","Seattle","driving"],
+["2026-11-12T04:51","Boise","Idaho","5G",589.56,68.72,57.83,"18P","Seattle","driving"],
+["2026-11-12T04:51","Boise","Idaho","5G",587.312,94.708,60.73,"18P","Seattle","driving"],
+["2026-11-12T04:50","Boise","Idaho","5G",579.79,57.877,56.14,"18P","Seattle","driving"],
+["2026-11-12T04:50","Boise","Idaho","5G",164.252,28.405,67.12,"18P","Seattle","driving"],
+["2026-11-12T04:49","Boise","Idaho","5G",1119.03,69.582,77.82,"18P","Seattle","driving"],
+["2026-11-12T04:39","Boise","Idaho","5G",1114.529,44.859,99.63,"18P","San Francisco","indoor"],
+["2026-11-12T04:38","Boise","Idaho","5G",873.708,42.076,87.44,"18P","Salt Lake City","indoor"],
+["2026-11-12T04:36","Boise","Idaho","5G",1074.542,38.691,67.44,"18P","Portland","indoor"],
+["2026-11-12T04:35","Boise","Idaho","5G",1072.736,37.428,67.63,"18P","Portland","indoor"],
+["2026-11-11T22:41","Meridian","Idaho","5G",663.305,22.407,89.98,"18P","Portland","indoor"],
+["2026-11-11T22:40","Meridian","Idaho","5G",612.137,18.822,107.55,"18P","Salt Lake City","indoor"],
+["2026-11-11T22:38","Meridian","Idaho","5G",637.453,18.223,105.01,"18P","Salt Lake City","indoor"],
+["2026-11-11T20:10","King Hill","Idaho","5G",21.037,0,133.17,"18P","Salt Lake City","driving"],
+["2026-11-02T22:51","Logan","Utah","5G",149.827,0.756,70.29,"18P","Salt Lake City","indoor"],
+["2026-11-02T22:51","Logan","Utah","5G",251.295,1.017,76.02,"18P","Salt Lake City","indoor"],
+["2026-11-02T22:47","Logan","Utah","WiFi",444.863,382.281,8.1,"18P","Salt Lake City","indoor"],
+["2026-11-02T22:47","Logan","Utah","WiFi",438.9,556.045,6.52,"18P","Salt Lake City","indoor"],
+["2026-11-02T01:27","Tooele","Utah","WiFi",806.629,337.941,7.5,"18P","Salt Lake City","driving"],
+["2026-11-01T19:37","Brigham City","Utah","5G",665.424,22.053,69.63,"18P","Salt Lake City","driving"],
+["2026-11-01T19:36","Brigham City","Utah","5G",448.304,14.932,68.8,"18P","Salt Lake City","driving"],
+["2026-11-01T19:36","Brigham City","Utah","5G",675.887,18.162,78.15,"18P","Salt Lake City","driving"],
+["2026-11-01T19:35","Brigham City","Utah","5G",710.452,21.584,69.16,"18P","Salt Lake City","driving"],
+["2026-11-01T19:35","Brigham City","Utah","5G",574.791,33.113,74.19,"18P","Salt Lake City","driving"],
+["2026-11-01T19:34","Brigham City","Utah","5G",658.607,23.006,80.04,"18P","Salt Lake City","driving"],
+["2026-11-01T19:34","Brigham City","Utah","5G",742.108,29.584,67.99,"18P","Salt Lake City","driving"],
+["2026-11-01T19:34","Brigham City","Utah","5G",481.632,24.22,82.74,"18P","Salt Lake City","driving"],
+["2026-11-01T19:33","Brigham City","Utah","5G",357.023,18.128,72.97,"18P","Salt Lake City","driving"],
+["2026-11-01T19:33","Brigham City","Utah","5G",428.44,23.526,68.67,"18P","Salt Lake City","driving"],
+["2026-11-01T19:32","Brigham City","Utah","5G",289.477,36.512,67.49,"18P","Salt Lake City","driving"],
+["2026-11-01T19:32","Brigham City","Utah","5G",255.811,46.432,68.39,"18P","Salt Lake City","driving"],
+["2026-11-01T19:31","Brigham City","Utah","5G",25.398,19.87,93.87,"18P","Salt Lake City","driving"],
+["2026-11-01T19:31","Brigham City","Utah","LTE",135.041,49.147,74.98,"18P","Salt Lake City","driving"],
+["2026-11-01T19:30","Mantua","Utah","LTE",108.846,47.456,70.79,"18P","Salt Lake City","driving"],
+["2026-11-01T19:30","Mantua","Utah","LTE",85.459,4.247,83.52,"18P","Salt Lake City","driving"],
+["2026-11-01T19:30","Mantua","Utah","LTE",1.247,1.122,138.88,"18P","Salt Lake City","driving"],
+["2026-11-01T19:29","Mantua","Utah","5G",177.469,45.256,63.74,"18P","Salt Lake City","driving"],
+["2026-11-01T19:28","Mantua","Utah","5G",133.47,75.06,65.37,"18P","Salt Lake City","driving"],
+["2026-11-01T19:28","Mantua","Utah","5G",118.408,67.406,72.44,"18P","Salt Lake City","driving"],
+["2026-11-01T19:28","Mantua","Utah","5G",210.158,37.487,68.15,"18P","Salt Lake City","driving"],
+["2026-11-01T19:27","Mantua","Utah","LTE",173.266,73.818,75.5,"18P","Salt Lake City","driving"],
+["2026-11-01T19:27","Mantua","Utah","LTE",71.835,24.843,79.25,"18P","Salt Lake City","driving"],
+["2026-11-01T19:26","Mantua","Utah","LTE",55.349,21.767,74.85,"18P","Salt Lake City","driving"],
+["2026-11-01T19:26","Mantua","Utah","LTE",52.413,18.152,79.34,"18P","Salt Lake City","driving"],
+["2026-11-01T19:25","Mantua","Utah","LTE",41.913,21.83,89.11,"18P","Salt Lake City","driving"],
+["2026-11-01T19:25","Mantua","Utah","LTE",34.711,7.257,75.84,"18P","Salt Lake City","driving"],
+["2026-11-01T19:24","Brigham City","Utah","LTE",57.923,21.754,73.52,"18P","Salt Lake City","driving"],
+["2026-11-01T19:24","Wellsville","Utah","LTE",34.669,18.155,77.57,"18P","Salt Lake City","driving"],
+["2026-11-01T19:24","Wellsville","Utah","LTE",27.147,7.107,78.4,"18P","Salt Lake City","driving"],
+["2026-11-01T19:23","Wellsville","Utah","LTE",28.411,4.238,82.32,"18P","Salt Lake City","driving"],
+["2026-11-01T19:23","Wellsville","Utah","LTE",16.072,13.585,73.11,"18P","Salt Lake City","driving"],
+["2026-11-01T19:22","Wellsville","Utah","LTE",42.784,14.53,76.7,"18P","Salt Lake City","driving"],
+["2026-11-01T19:22","Wellsville","Utah","LTE",53.817,21.776,79.12,"18P","Salt Lake City","driving"],
+["2026-11-01T19:21","Wellsville","Utah","5G",79.044,2.927,67.35,"18P","Salt Lake City","driving"],
+["2026-11-01T19:21","Wellsville","Utah","5G",21.645,9.098,97.04,"18P","Salt Lake City","driving"],
+["2026-11-01T19:20","Wellsville","Utah","5G",13.577,0,75.4,"18P","Salt Lake City","driving"],
+["2026-11-01T19:20","Wellsville","Utah","5G",300.467,9.064,64.87,"18P","Salt Lake City","driving"],
+["2026-11-01T19:19","Wellsville","Utah","5G",15.128,19.999,80.43,"18P","Salt Lake City","driving"],
+["2026-11-01T19:19","Wellsville","Utah","5G",723.243,11.916,67.63,"18P","Salt Lake City","driving"],
+["2026-11-01T19:19","Wellsville","Utah","5G",794.977,3.628,70.91,"18P","Salt Lake City","driving"],
+["2026-11-01T19:18","Wellsville","Utah","5G",720.784,30.201,67.45,"18P","Salt Lake City","driving"],
+["2026-11-01T19:18","Wellsville","Utah","5G",79.595,6.818,88.05,"18P","Salt Lake City","driving"],
+["2026-11-01T19:17","Wellsville","Utah","5G",217.82,29.779,69.77,"18P","Salt Lake City","driving"],
+["2026-11-01T19:17","Wellsville","Utah","5G",622.308,15.851,65.59,"18P","Salt Lake City","driving"],
+["2026-11-01T19:16","Wellsville","Utah","5G",120.246,10.893,76.85,"18P","Salt Lake City","driving"],
+["2026-11-01T19:16","Wellsville","Utah","5G",122.452,11.046,76.9,"18P","Salt Lake City","driving"],
+["2026-11-01T19:15","Wellsville","Utah","5G",7.04,10.229,125.34,"18P","Salt Lake City","driving"],
+["2026-11-01T19:15","Wellsville","Utah","5G",12.511,2.288,85.81,"18P","Salt Lake City","driving"],
+["2026-11-01T19:14","Wellsville","Utah","5G",220.619,3.628,78.93,"18P","Salt Lake City","driving"],
+["2026-11-01T19:14","Wellsville","Utah","5G",27.987,1.966,68.06,"18P","Salt Lake City","driving"],
+["2026-11-01T19:13","Wellsville","Utah","5G",28.969,8.902,66.84,"18P","Salt Lake City","driving"],
+["2026-11-01T19:13","Wellsville","Utah","5G",11.368,17.724,83.28,"18P","Salt Lake City","driving"],
+["2026-10-17T18:42","Henderson","Nevada","5G",421.118,18.876,63.46,"18P","Las Vegas","driving"],
+["2026-10-17T17:47","Las Vegas","Nevada","5G",178.434,3.634,54.41,"18P","Las Vegas","driving"],
+["2026-10-17T17:47","Las Vegas","Nevada","5G",104.753,5.541,55,"18P","Las Vegas","driving"],
+["2026-10-17T17:46","Las Vegas","Nevada","5G",525.131,39.779,51.88,"18P","Las Vegas","driving"],
+["2026-10-17T04:27","Las Vegas","Nevada","5G",161.968,4.523,57.18,"18P","Las Vegas","indoor"],
+["2026-10-17T04:27","Las Vegas","Nevada","5G",157.808,5.574,55.08,"18P","Las Vegas","indoor"],
+["2026-10-16T02:05","Las Vegas","Nevada","5G",302.36,32.57,50.83,"18P","Las Vegas","indoor"],
+["2026-10-10T23:48","Honeyville","Utah","5G",45.052,1.171,86.6,"18P","Salt Lake City","indoor"],
+["2026-10-10T23:37","Honeyville","Utah","LTE",54.655,0.908,79.05,"18P","Salt Lake City","indoor"],
+["2026-10-10T23:37","Honeyville","Utah","LTE",56.506,1.815,80.13,"18P","Salt Lake City","indoor"],
+["2026-10-10T05:15","Smithfield","Utah","5G",0,0,9999,"18P","Salt Lake City","indoor"],
+["2026-10-10T05:15","Smithfield","Utah","5G",0,0,9999,"18P","Salt Lake City","indoor"],
+["2026-10-02T21:53","Logan","Utah","WiFi",235.281,363.263,22.59,"18P","Salt Lake City","indoor"],
+["2026-09-28T00:34","Logan","Utah","5G",4.751,0.605,69.71,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:34","Logan","Utah","5G",29.195,1.513,62.91,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:33","Logan","Utah","5G",30.487,0.375,64.43,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:33","Logan","Utah","5G",201.986,0.641,59.03,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:33","Logan","Utah","5G",44.811,0.804,60.55,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:32","Logan","Utah","5G",15.746,0.49,63.92,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:32","Logan","Utah","5G",25.222,6.101,52.19,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:31","Logan","Utah","5G",19.938,7.243,59.7,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:31","Logan","Utah","5G",92.36,1.02,71.98,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:30","Logan","Utah","5G",15.076,0.104,60.66,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:30","Logan","Utah","5G",61.721,1.605,53.71,"19,2","Salt Lake City","driving"],
+["2026-09-28T00:29","Logan","Utah","5G",355.35,0.301,49.9,"19,2","Salt Lake City","driving"],
+["2026-09-25T01:09","Smithfield","Utah","5G",288.121,11.558,53.67,"19,2","Salt Lake City","driving"],
+["2026-09-25T01:05","Smithfield","Utah","5G",86.345,5.281,57.41,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:20","Logan","Utah","5G",98.759,2.263,66.8,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:19","Logan","Utah","5G",289.728,8.011,70.86,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:19","Logan","Utah","5G",317.188,2.872,67.69,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:18","Logan","Utah","5G",670.498,13.29,65.71,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:18","Logan","Utah","5G",863.06,40.05,65.25,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:17","Logan","Utah","5G",966.616,80.45,64.43,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:17","Logan","Utah","5G",439.746,28.409,64.44,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:17","Logan","Utah","5G",670.211,22.939,68.32,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:16","Logan","Utah","5G",682.735,52.149,66.91,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:16","Logan","Utah","5G",745.11,62.259,73.18,"19,2","Salt Lake City","driving"],
+["2026-09-22T23:13","Logan","Utah","5G",646.574,85.191,73.23,"19,2","Salt Lake City","outdoor"],
+["2026-09-22T23:13","Logan","Utah","5G",754.638,93.059,69.31,"19,2","Salt Lake City","indoor"],
+["2026-09-22T21:35","Logan","Utah","WiFi",226.129,416.43,21.67,"19,2","Salt Lake City","indoor"],
+["2026-09-22T21:35","Logan","Utah","WiFi",229.579,407.68,20.41,"19,2","Salt Lake City","outdoor"],
+["2026-09-21T04:59","Logan","Utah","5G",192.299,9.668,65.09,"19,2","Salt Lake City","outdoor"],
+["2026-09-20T03:13","Logan","Utah","WiFi",203.865,12.599,18.49,"19,2","Salt Lake City","indoor"],
+["2026-09-20T02:58","Logan","Utah","5G",161.201,3.619,64.56,"19,2","Salt Lake City","indoor"],
+["2026-09-20T02:54","Logan","Utah","5G",176.633,2.862,48.19,"19,2","Phoenix","indoor"],
+["2026-09-18T05:47","Logan","Utah","5G",219.751,4.064,49.33,"16P","Phoenix","indoor"],
+["2026-09-18T05:46","Logan","Utah","5G",156.616,6.778,49.29,"16P","Phoenix","indoor"],
+["2026-09-18T05:46","Logan","Utah","5G",30.156,0.88,40.06,"16P","Phoenix","indoor"],
+["2026-09-18T05:46","Logan","Utah","5G",252.025,8.728,39.61,"16P","Phoenix","indoor"],
+["2026-09-18T05:45","Logan","Utah","5G",176.417,6.925,43.2,"16P","Phoenix","indoor"],
+["2026-09-18T05:45","Logan","Utah","5G",203.203,3.463,46.93,"16P","Phoenix","indoor"],
+["2026-09-18T05:44","Logan","Utah","5G",165.129,2.555,43.88,"16P","Phoenix","indoor"],
+["2026-09-18T05:44","Logan","Utah","5G",220.626,1.015,48.65,"16P","Phoenix","indoor"],
+["2026-09-18T05:44","Logan","Utah","5G",357.161,5.642,44.43,"16P","Phoenix","indoor"],
+["2026-09-18T05:43","Logan","Utah","5G",407.085,4.552,44.44,"16P","Phoenix","indoor"],
+["2026-09-18T05:43","Logan","Utah","5G",280.543,5.002,45.13,"16P","Phoenix","indoor"],
+["2026-09-18T05:43","Logan","Utah","5G",406.968,4.098,43.63,"16P","Phoenix","indoor"],
+["2026-09-18T05:42","Logan","Utah","5G",449.562,7.108,47.22,"16P","Phoenix","indoor"],
+["2026-09-18T05:42","Logan","Utah","5G",439.415,9.446,45.41,"16P","Phoenix","indoor"],
+["2026-09-18T05:41","Logan","Utah","5G",283.66,6.766,44.6,"16P","Phoenix","indoor"],
+["2026-09-18T05:41","Logan","Utah","5G",444.869,6.17,44.9,"16P","Phoenix","indoor"],
+["2026-09-18T05:41","Logan","Utah","5G",395.155,8.124,46.54,"16P","Phoenix","indoor"],
+["2026-09-18T05:40","Logan","Utah","5G",411.596,6.852,44.31,"16P","Phoenix","indoor"],
+["2026-09-18T05:40","Logan","Utah","5G",435.349,6.166,46.42,"16P","Phoenix","indoor"],
+["2026-09-18T05:40","Logan","Utah","5G",300.765,5.904,39.55,"16P","Phoenix","indoor"],
+["2026-09-18T05:39","Logan","Utah","5G",57.852,13.841,43.72,"16P","Phoenix","indoor"],
+["2026-09-18T05:38","Logan","Utah","5G",311.786,10.251,48.76,"16P","Phoenix","indoor"],
+["2026-09-18T05:38","Logan","Utah","WiFi",19.51,13.22,24.66,"16P","Denver","indoor"],
+];
+const TECH = {WiFi:{label:"Wi-Fi",c:"var(--wifi)"},"5G":{label:"5G",c:"var(--g5)"},LTE:{label:"LTE",c:"var(--lte)"}};
+const DEV = {"18P":"iPhone 18 Pro","19,2":"iPhone 18 Pro*","16P":"iPhone 16 Pro"};
+const all = ROWS.map(r=>({t:r[0],city:r[1],st:r[2],tech:r[3],dl:r[4],ul:r[5],lat:r[6],dev:r[7],srv:r[8],tag:r[9]}));
+const ok = all.filter(r=>!(r.dl===0 && r.lat>=9999));
+const median = a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+const fmt = (v,d=0)=>v>=100?Math.round(v).toLocaleString():v.toFixed(v<10?(d||1):d);
+const by = k=>ok.filter(r=>r.tech===k);
+const g5=by("5G"), wifi=by("WiFi"), lte=by("LTE");
+const NS="http://www.w3.org/2000/svg";
+const tip=document.getElementById("tip");
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function showTip(ev,html,box){tip.innerHTML=html;tip.style.opacity=1;const r=box.getBoundingClientRect();
+  let x=ev.clientX+12, y=ev.clientY+window.scrollY-34; if(x+tip.offsetWidth>window.innerWidth-8)x=ev.clientX-tip.offsetWidth-12;
+  tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.opacity=0;}
+const logScale=(min,max,a,b)=>v=>a+(Math.log10(Math.max(v,min))-Math.log10(min))/(Math.log10(max)-Math.log10(min))*(b-a);
+const city=r=>`${r.city}, ${r.st==="Utah"?"UT":r.st==="Idaho"?"ID":"NV"}`;
+const day=t=>new Date(t+":00Z").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+
+/* tiles */
+const cities=new Set(ok.map(r=>r.city)).size;
+const peak=g5.reduce((a,r)=>r.dl>a.dl?r:a,g5[0]);
+const slowUp=g5.filter(r=>r.ul<5).length;
+document.getElementById("tiles").innerHTML=[
+ `${ok.length} usable tests in ${cities} cities across Utah, Idaho, and Nevada.`,
+ `5G downloads were usually fast (median ${fmt(median(g5.map(r=>r.dl)))} Mbps), but uploads were much slower (median ${fmt(median(g5.map(r=>r.ul)),1)} Mbps).`,
+ `Wi-Fi had much lower latency than 5G (median ${fmt(median(wifi.map(r=>r.lat)))} ms vs ${fmt(median(g5.map(r=>r.lat)))} ms).`,
+ `My fastest 5G test was ${fmt(peak.dl)} Mbps, driving in ${peak.city} on ${day(peak.t)}.`
+].map(t=>`<li>${t}</li>`).join("");
+document.getElementById("f1text").innerHTML=`Out of ${g5.length} 5G tests, ${slowUp} (about ${Math.round(slowUp/g5.length*100)}%) had uploads under 5 Mbps, even when downloads were in the hundreds. That's slow enough to notice when sending a video or backing up photos. The worst one was indoors on campus in Logan: 235 Mbps down, but only 0.36 Mbps up. Since every cellular test was on AT&amp;T, I think this says more about the network where I was than about the phone.`;
+document.getElementById("medTable").innerHTML=`<tr><th>Connection</th><th class="n">Tests</th><th class="n">Median down</th><th class="n">Median up</th><th class="n">Median latency</th><th class="n">Uploads &lt; 5 Mbps</th></tr>`+
+ [["WiFi",wifi],["5G",g5],["LTE",lte]].map(([k,a])=>`<tr><td><span class="dot" style="background:${TECH[k].c}"></span>${TECH[k].label}</td><td class="n">${a.length}</td><td class="n">${fmt(median(a.map(r=>r.dl)))}</td><td class="n">${fmt(median(a.map(r=>r.ul)),1)}</td><td class="n">${fmt(median(a.map(r=>r.lat)))} ms</td><td class="n">${a.filter(r=>r.ul<5).length}</td></tr>`).join("");
+
+/* strip plots */
+function strip(id,key,title){
+  const box=document.getElementById(id); box.innerHTML="";
+  const W=box.clientWidth,H=box.clientHeight,ml=64,mr=14,mt=26,mb=26;
+  const svg=el("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`},box);
+  const x=logScale(0.1,2000,ml,W-mr);
+  el("text",{x:0,y:14,style:"font-size:12px;fill:var(--ink);font-weight:600"},svg).textContent=title;
+  [0.1,1,10,100,1000].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:mt,y2:H-mb,stroke:"var(--rule)"},svg);
+    el("text",{x:x(v),y:H-8,"text-anchor":"middle"},svg).textContent=v<1?v:v.toLocaleString();});
+  el("text",{x:W-mr,y:H-8,"text-anchor":"end"},svg).textContent="Mbps";
+  const rows=["WiFi","5G","LTE"], band=(H-mt-mb)/3;
+  rows.forEach((k,i)=>{
+    const cy=mt+band*i+band/2;
+    el("text",{x:0,y:cy+4},svg).textContent=TECH[k].label;
+    by(k).forEach((r,j)=>{
+      const jit=((j*37)%17/17-.5)*band*.62;
+      const c=el("circle",{cx:x(r[key]||0.1),cy:cy+jit,r:4,fill:TECH[k].c,"fill-opacity":.55,stroke:TECH[k].c,"stroke-width":.8},svg);
+      c.addEventListener("mousemove",ev=>showTip(ev,`${city(r)} · ${day(r.t)} · ${r.tag}<br>${fmt(r.dl)} down · ${fmt(r.ul,1)} up · ${fmt(r.lat)} ms`,box));
+      c.addEventListener("mouseleave",hideTip);
+    });
+    const m=median(by(k).map(r=>r[key]));
+    el("line",{x1:x(m),x2:x(m),y1:cy-band*.4,y2:cy+band*.4,stroke:"var(--ink)","stroke-width":2.5},svg);
+  });
+}
+
+/* drive */
+function drive(){
+  const box=document.getElementById("drive"); box.innerHTML="";
+  const d=ok.filter(r=>r.t.startsWith("2026-11-01T19")).sort((a,b)=>a.t<b.t?-1:1);
+  const W=box.clientWidth,H=box.clientHeight,ml=48,mr=14,mt=12,mb=30;
+  const svg=el("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`},box);
+  const tt=r=>new Date(r.t+":00Z").getTime();
+  const t0=tt(d[0]),t1=tt(d[d.length-1]);
+  const x=v=>ml+(v-t0)/(t1-t0)*(W-ml-mr);
+  const y=v=>H-mb-(Math.log10(Math.max(v,1))-0)/(3)*(H-mt-mb);
+  // LTE bands
+  d.forEach((r,i)=>{if(r.tech==="LTE"){const a=i?x((tt(d[i-1])+tt(r))/2):x(tt(r)),b=i<d.length-1?x((tt(r)+tt(d[i+1]))/2):x(tt(r));
+    el("rect",{x:a,y:mt,width:Math.max(b-a,2),height:H-mt-mb,fill:"var(--hi)"},svg);}});
+  [1,10,100,1000].forEach(v=>{el("line",{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:"var(--rule)"},svg);
+    el("text",{x:ml-8,y:y(v)+4,"text-anchor":"end"},svg).textContent=v.toLocaleString();});
+  const path=d.map((r,i)=>`${i?"L":"M"}${x(tt(r)).toFixed(1)},${y(r.dl).toFixed(1)}`).join("");
+  el("path",{d:path,fill:"none",stroke:"var(--faint)","stroke-width":1.3},svg);
+  d.forEach(r=>{const c=el("circle",{cx:x(tt(r)),cy:y(r.dl),r:4.5,fill:TECH[r.tech].c,stroke:"var(--card)","stroke-width":1.2},svg);
+    c.addEventListener("mousemove",ev=>showTip(ev,`${r.city} · ${TECH[r.tech].label}<br>${fmt(r.dl)} down · ${fmt(r.ul,1)} up · ${fmt(r.lat)} ms`,box));
+    c.addEventListener("mouseleave",hideTip);});
+  [["Wellsville",0],["Mantua",.6],["Brigham City",1]].forEach(([n,f])=>{
+    el("text",{x:ml+f*(W-ml-mr),y:H-8,"text-anchor":f===0?"start":f===1?"end":"middle"},svg).textContent=n;});
+}
+
+/* servers */
+function servers(){
+  const box=document.getElementById("servers"); box.innerHTML="";
+  const s=ok.filter(r=>r.t.startsWith("2026-11-12T04:3")).sort((a,b)=>a.t<b.t?-1:1);
+  const W=box.clientWidth,H=box.clientHeight,ml=130,mr=60,mt=6,mb=6,bh=(H-mt-mb)/s.length;
+  const svg=el("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`},box);
+  const x=v=>ml+v/110*(W-ml-mr);
+  s.forEach((r,i)=>{const yy=mt+i*bh+bh*.2;
+    el("text",{x:0,y:yy+bh*.4},svg).textContent=`${r.srv} server`;
+    el("rect",{x:ml,y:yy,width:x(r.lat)-ml,height:bh*.6,fill:r.lat>80?"var(--g5)":"var(--faint)"},svg);
+    el("text",{x:x(r.lat)+8,y:yy+bh*.4,style:"fill:var(--ink)"},svg).textContent=`${fmt(r.lat)} ms`;});
+}
+
+/* table */
+let filt="all", sortK="t", sortDir=-1;
+const cols=[["t","Date"],["city","City"],["tech","Network"],["tag","Setting"],["dl","Down",1],["ul","Up",1],["lat","Latency",1],["srv","Server"],["dev","Phone"]];
+document.getElementById("filters").innerHTML=[["all","All"],["WiFi","Wi-Fi"],["5G","5G"],["LTE","LTE"]].map(([k,l])=>`<button data-f="${k}" class="${k==="all"?"on":""}">${l}</button>`).join("");
+document.getElementById("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));table();};
+function table(){
+  const rows=all.filter(r=>filt==="all"||r.tech===filt).sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortDir);
+  document.getElementById("raw").innerHTML=`<tr>${cols.map(c=>`<th data-k="${c[0]}" class="${c[2]?"n":""}">${c[1]}${sortK===c[0]?(sortDir>0?" ↑":" ↓"):""}</th>`).join("")}</tr>`+
+   rows.map(r=>{const fail=r.dl===0&&r.lat>=9999;return `<tr${fail?' style="color:var(--faint)"':""}><td>${day(r.t)}</td><td>${city(r)}</td><td><span class="dot" style="background:${TECH[r.tech].c}"></span>${TECH[r.tech].label}</td><td>${r.tag}</td><td class="n">${fail?"failed":fmt(r.dl)}</td><td class="n">${fail?"":fmt(r.ul,1)}</td><td class="n">${fail?"":fmt(r.lat)}</td><td>${r.srv}</td><td>${DEV[r.dev]}</td></tr>`}).join("");
+  document.getElementById("rawcount").textContent=`${rows.length} tests shown. Speeds in Mbps, latency in ms. * Reported by the app as hardware ID "iPhone19,2".`;
+}
+document.getElementById("raw").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;
+  if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=(k==="t"||cols.find(c=>c[0]===k)[2])?-1:1;}table();};
+
+function drawAll(){strip("stripDL","dl","Download");strip("stripUL","ul","Upload");drive();servers();}
+table(); drawAll();
+let rt; new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(drawAll,120);}).observe(document.querySelector(".wrap"));
+</script>
+</body>
+</html>
