@@ -377,7 +377,7 @@ function drive(){
     el("text",{x:ml-8,y:y(v)+4,"text-anchor":"end"},svg).textContent=v.toLocaleString();});
   const path=d.map((r,i)=>`${i?"L":"M"}${x(tt(r)).toFixed(1)},${y(r.dl).toFixed(1)}`).join("");
   el("path",{d:path,fill:"none",stroke:"var(--faint)","stroke-width":1.3},svg);
-  d.forEach(r=>{const c=el("circle",{cx:x(tt(r)),cy:y(r.dl),r:4.5,fill:TECH[r.tech].c,stroke:"var(--card)","stroke-width":1.2},svg);
+  d.forEach(r=>{const c=el("circle",{cx:x(tt(r)),cy:y(r.dl),r:4.5,fill:TECH[r.tech].c,stroke:"#fff","stroke-width":1.2},svg);
     c.addEventListener("mousemove",ev=>showTip(ev,`${r.city} · ${TECH[r.tech].label}<br>${fmt(r.dl)} down · ${fmt(r.ul,1)} up · ${fmt(r.lat)} ms`,box));
     c.addEventListener("mouseleave",hideTip);});
   [["Wellsville",0],["Mantua",.6],["Brigham City",1]].forEach(([n,f])=>{
