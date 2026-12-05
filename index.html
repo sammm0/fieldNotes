@@ -88,14 +88,14 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 <p>Location mattered just as much. At the same spot in Tooele on November 26, Wi-Fi got 1,060 Mbps down, 749 up, and 8 ms latency. Cellular got 147 down, 2.7 up, and 66 ms.</p>
 
 <h2 id="how">How I tested, and what I'd do better</h2>
-<p>All 190 tests used the CoverageMap app. Two tests failed (0 Mbps, 9,999 ms) and are left out of the numbers above. The first 23 tests were on my old iPhone 16 Pro; the rest were on the 18 Pro (the app labels 32 of them with the hardware ID "iPhone19,2"). I removed IP addresses and GPS coordinates from the data here, so only city names are left.</p>
+<p>All 190 tests used the CoverageMap app. Two tests failed (0 Mbps, 9,999 ms) and are left out of the numbers above. The first 23 tests were on my old iPhone 16 Pro; the rest were on the 18 Pro (the app labels 32 of them with the hardware ID "iPhone19,2" before it updated to include the newer devices). I removed IP addresses and GPS coordinates from the data here, so only city names are left.</p>
 <p>Looking back, there's a lot I'd change:</p>
 <ol class="limits">
-  <li><b>I didn't lock the test server.</b> Next time I'd pick one server and use it for every test.</li>
+  <li><b>Test server methodology was not built out.</b> Some tests were conducted with intentional server selections, while sume relied on the app's built-in algorithm..</li>
   <li><b>I didn't record signal strength.</b> Without it, I can't say whether a slow test was weak signal or something else.</li>
   <li><b>One phone, one carrier.</b> I can't separate the phone from the network. A second phone or carrier on the same route would fix that.</li>
-  <li><b>I didn't repeat locations on purpose.</b> Some places have dozens of tests and others have one. A few fixed spots and one fixed driving route, tested on a schedule, would be fairer.</li>
-  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either.</li>
+  <li><b>Repeat locations were not coordinated.</b> Some places have dozens of tests and others have one. A few fixed spots and one fixed driving route, tested on a schedule, would be fairer.</li>
+  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either. Most tests were conducted while connected to a power source</li>
 </ol>
 
 <h2 id="data">All the data</h2>
