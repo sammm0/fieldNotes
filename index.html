@@ -7,7 +7,7 @@
 <title>Speed Test Notes | Sam Shaw</title>
 <meta name="description" content="190 cellular and Wi-Fi speed tests from my phone across Utah, Idaho, and Nevada.">
 <style>
-:root{--ink:#222;--soft:#666;--rule:#ddd;--wifi:#1f77b4;--g5:#e4572e;--lte:#a3780f;--hi:#fdf3d0;--link:#1a5fb4;--card:#fff;--faint:#aaa}
+:root{--ink:#222;--soft:#666;--rule:#ddd;--wifi:#1f77b4;--g5:#e4572e;--lte:#a3780f;--hi:#fdf3d0;--link:#1a5fb4;--faint:#aaa}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65}
 .wrap{max-width:760px;margin:0 auto;padding:36px 20px 90px}
@@ -61,7 +61,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 <p class="note">This is a personal project that I started in my free time, and is not structured like a proper lab test. I did not have phones to compare side by side, and every cellular test was on AT&amp;T, so these results describe what I got on my network (without AT&amp;T Turbo) rather than what the phone or modem can do in general. More on that in <a href="#how">How I tested</a>.</p>
 
 <h2 id="found">What I found</h2>
-<ul class="summary" id="tiles"></ul>
+<ul class="summary" id="summary"></ul>
 
 <h3>1. Uploads on 5G were much slower than downloads</h3>
 <p id="f1text"></p>
@@ -74,9 +74,9 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 <table id="medTable"></table>
 
 <h3>2. Driving through Sardine Canyon</h3>
-<p>Sardine Canyon is the stretch of US-89/91 that connects Cache Valley, home to Logan and Utah State University, with Brigham City and the rest of the Wasatch Front to the south. The highway leaves the valley at Wellsville, climbs over Sardine Summit at roughly 5,900 feet, passes the small town of Mantua, and descends into Brigham City. For most of the route, the road is surrounded by steep mountainsides, with very few homes or businesses along the way. It is also one of the main routes in and out of Cache Valley, which made it a practical test of whether the connection holds up on a road thousands of people drive every day.</p>
-<p>On November 1 I drove from Wellsville to Brigham City with the app testing about every 27 seconds. Through Wellsville the connection jumped between fast 5G and almost nothing. Near Mantua the phone dropped to LTE and hit a low of 1.2 Mbps with 139 ms latency. Coming into Brigham City it was back over 700 Mbps on 5G within a few minutes.</p>
-<p>What surprised me was that I didn't really notice any of this while driving. Music kept playing and navigation never cut out. If I had only run one test on that road, I could have made the connection look great or terrible depending on where I stopped.</p>
+<p>Sardine Canyon connects Cache Valley, home to Logan and Utah State University, with the rest of the Wasatch Front to the south, including Salt Lake City. The two-lane highway is reminiscent of, yet a tier below, an interstate. It climbs over a summit at roughly 5,900 feet, drops down through the small town of Mantua, and finally descends into Brigham City. The route is lined by mountains, with very little support infrastructure built into the canyon itself. It is also the main route in and out of Cache Valley, a population center of over 140,000 and home to a state university with over 30,000 students. The importance of this route to my local area made it a practical test of whether the connection holds up on a road thousands of people drive every day.</p>
+<p>On November 1 I drove through this canyon with the app testing about every 27 seconds. Through Wellsville the connection jumped between fast and nearly unusable 5G before falling back to LTE. Near Mantua the phone stayed on LTE and hit a low of 1.2 Mbps with 139 ms latency. Exiting the canyon into Brigham City, speeds increased back to over 700 Mbps on 5G within a few minutes.</p>
+<p>What surprised me was that I didn't notice the speed disparity in what I rely on while driving. Both my music streaming and maps application kept a consistent connection and stream of information. If I had only run one test on that road, I could have made the connection look great or terrible depending on where I stopped.</p>
 <figure>
   <div class="legend"><i style="background:var(--g5)"></i>5G<i style="background:var(--lte)"></i>LTE</div>
   <div class="chart" id="drive"></div>
@@ -106,7 +106,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 <div class="tablewrap"><table id="raw"></table></div>
 <p class="meta" id="rawcount" style="margin-top:6px"></p>
 
-<footer>Sam Shaw · Data exported from the CoverageMap app on December 1, 2026. Speeds in Mbps, latency in milliseconds.</footer>
+<footer>Sam Shaw · Data collected, analyzed, and written by me; page code built with help from an AI coding assistant. Data exported from the CoverageMap app on December 1, 2026. Speeds in Mbps, latency in milliseconds.</footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -313,7 +313,7 @@ const g5=by("5G"), wifi=by("WiFi"), lte=by("LTE");
 const NS="http://www.w3.org/2000/svg";
 const tip=document.getElementById("tip");
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
-function showTip(ev,html,box){tip.innerHTML=html;tip.style.opacity=1;const r=box.getBoundingClientRect();
+function showTip(ev,html,box){tip.innerHTML=html;tip.style.opacity=1;
   let x=ev.clientX+12, y=ev.clientY+window.scrollY-34; if(x+tip.offsetWidth>window.innerWidth-8)x=ev.clientX-tip.offsetWidth-12;
   tip.style.left=x+"px";tip.style.top=y+"px";}
 function hideTip(){tip.style.opacity=0;}
@@ -321,11 +321,11 @@ const logScale=(min,max,a,b)=>v=>a+(Math.log10(Math.max(v,min))-Math.log10(min))
 const city=r=>`${r.city}, ${r.st==="Utah"?"UT":r.st==="Idaho"?"ID":"NV"}`;
 const day=t=>new Date(t+":00Z").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 
-/* tiles */
+/* summary */
 const cities=new Set(ok.map(r=>r.city)).size;
 const peak=g5.reduce((a,r)=>r.dl>a.dl?r:a,g5[0]);
 const slowUp=g5.filter(r=>r.ul<5).length;
-document.getElementById("tiles").innerHTML=[
+document.getElementById("summary").innerHTML=[
  `${ok.length} usable tests in ${cities} cities across Utah, Idaho, and Nevada.`,
  `5G downloads were usually fast (median ${fmt(median(g5.map(r=>r.dl)))} Mbps), but uploads were much slower (median ${fmt(median(g5.map(r=>r.ul)),1)} Mbps).`,
  `Wi-Fi had much lower latency than 5G (median ${fmt(median(wifi.map(r=>r.lat)))} ms vs ${fmt(median(g5.map(r=>r.lat)))} ms).`,
@@ -363,10 +363,10 @@ function strip(id,key,title){
 /* drive */
 function drive(){
   const box=document.getElementById("drive"); box.innerHTML="";
-  const d=ok.filter(r=>r.t.startsWith("2026-11-01T19")).sort((a,b)=>a.t<b.t?-1:1);
+  const d=ok.filter(r=>r.t.startsWith("2026-11-01T19")).reverse();
   const W=box.clientWidth,H=box.clientHeight,ml=48,mr=14,mt=12,mb=30;
   const svg=el("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`},box);
-  const tt=r=>new Date(r.t+":00Z").getTime();
+  const tt=r=>d.indexOf(r);
   const t0=tt(d[0]),t1=tt(d[d.length-1]);
   const x=v=>ml+(v-t0)/(t1-t0)*(W-ml-mr);
   const y=v=>H-mb-(Math.log10(Math.max(v,1))-0)/(3)*(H-mt-mb);
