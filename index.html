@@ -82,7 +82,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
 </figure>
 
 <h3>3. The test server changed the results</h3>
-<p>In Boise on November 12, I ran four tests in the same spot within a few minutes. Latency ranged from 67 to 100 ms, and the main thing that changed was which server the app picked. I didn't expect that much of a difference, and it's the main reason I'd lock the server next time.</p>
+<p>In Boise on November 12, I ran four tests in the same spot within a few minutes. Latency ranged from 67 to 100 ms, and the main thing that changed was which server I chose. My intention was to create a mini-sample of tests with various server locations. Testing at scale would include a repeat in both frequency (number of tests) at each variable (test servers), along with a broader scope of variables.</p>
 <figure><div class="chart short" id="servers"></div>
 <figcaption>Latency for four back-to-back tests in the same location, labeled by test server.</figcaption></figure>
 <p>Location mattered just as much. At the same spot in Tooele on November 26, Wi-Fi got 1,060 Mbps down, 749 up, and 8 ms latency. Cellular got 147 down, 2.7 up, and 66 ms.</p>
@@ -95,7 +95,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;font-fa
   <li><b>I didn't record signal strength.</b> Without it, I can't say whether a slow test was weak signal or something else.</li>
   <li><b>One phone, one carrier.</b> I can't separate the phone from the network. A second phone or carrier on the same route would fix that.</li>
   <li><b>Repeat locations were not coordinated.</b> Some places have dozens of tests and others have one. A few fixed spots and one fixed driving route, tested on a schedule, would be fairer.</li>
-  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either. Most tests were conducted while connected to a power source</li>
+  <li><b>I only measured speed.</b> Testing this often uses battery and heats up the phone, and I didn't track either. Most tests were conducted while connected to a power source.</li>
 </ol>
 
 <h2 id="data">All the data</h2>
@@ -329,7 +329,7 @@ document.getElementById("tiles").innerHTML=[
  `Wi-Fi had much lower latency than 5G (median ${fmt(median(wifi.map(r=>r.lat)))} ms vs ${fmt(median(g5.map(r=>r.lat)))} ms).`,
  `My fastest 5G test was ${fmt(peak.dl)} Mbps, driving in ${peak.city} on ${day(peak.t)}.`
 ].map(t=>`<li>${t}</li>`).join("");
-document.getElementById("f1text").innerHTML=`Out of ${g5.length} 5G tests, ${slowUp} (about ${Math.round(slowUp/g5.length*100)}%) had uploads under 5 Mbps, even when downloads were in the hundreds. That's slow enough to notice when sending a video or backing up photos. The worst one was indoors on campus in Logan: 235 Mbps down, but only 0.36 Mbps up. Since every cellular test was on AT&amp;T, I think this says more about the network where I was than about the phone.`;
+document.getElementById("f1text").innerHTML=`Out of ${g5.length} 5G tests, ${slowUp} (about ${Math.round(slowUp/g5.length*100)}%) had uploads under 5 Mbps, even when downloads were in the hundreds. Upload speeds at that rate are slow enough to notice when sending a video or backing up photos. The worst upload spleed was from and indoor test on USU's Logan campus: 235 Mbps down, but only 0.36 Mbps up. Since every cellular test was on AT&amp;T, initial findings indicate a strong corelation to the local network rather than to the test device.`;
 document.getElementById("medTable").innerHTML=`<tr><th>Connection</th><th class="n">Tests</th><th class="n">Median down</th><th class="n">Median up</th><th class="n">Median latency</th><th class="n">Uploads &lt; 5 Mbps</th></tr>`+
  [["WiFi",wifi],["5G",g5],["LTE",lte]].map(([k,a])=>`<tr><td><span class="dot" style="background:${TECH[k].c}"></span>${TECH[k].label}</td><td class="n">${a.length}</td><td class="n">${fmt(median(a.map(r=>r.dl)))}</td><td class="n">${fmt(median(a.map(r=>r.ul)),1)}</td><td class="n">${fmt(median(a.map(r=>r.lat)))} ms</td><td class="n">${a.filter(r=>r.ul<5).length}</td></tr>`).join("");
 
